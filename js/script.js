@@ -46,9 +46,8 @@ function renderTodos() {
 
   data.forEach((todo) => {
     todoList.innerHTML += `
-      <li class="flex justify-between items-center p-3 mb-2 border rounded
-        ${todo.completed ? "bg-green-100 opacity-70" : ""}
-      ">
+      <li class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 mb-2 border rounded
+        ${todo.completed ? "bg-green-100 opacity-70" : ""}">
         <div class="flex items-center gap-3">
           <input
             type="checkbox"
