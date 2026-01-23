@@ -7,17 +7,126 @@
 
     <!-- CSS External File -->
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   </head>
+
   <body>
     <!-- Header Section -->
-    <header></header>
+    <header>
+
+    </header>
 
     <!-- Main Content -->
-    <main></main>
+     
+    <main class="max-w-xl mx-auto mt-12 bg-white p-6 rounded-2xl shadow-lg">
+      <h1 class="text-2xl font-bold text-center pb-7">Todo-List Adhan</h1>
+      <section>
+        <form id="todo-form">
+          <!-- Todo Input -->
+          <input
+            class="border p-2 rounded"
+            type="text"
+            id="todo-input"
+            placeholder="Enter a new todo"
+          />
+
+          <!-- Date Input -->
+          <input
+            class="border p-2 rounded"
+            type="date"
+            id="todo-date"
+            placeholder="Enter due date"
+          />
+
+          <!--Time Input -->
+          <input class="border p-2 rounded" 
+          type="time" 
+          id="todo-time"
+          placeholder="Enter due time"/>
+        </form>
+
+        <!-- Add Todo Button -->
+        <button
+          class="border rounded p-2 bg-green-500 border-green-500 text-white"
+          onclick="addTodo()"
+          type="button"
+        >
+          Add Todo
+        </button>
+      </section>
+
+      <!-- Action Section -->
+      <section class="flex pt-2 justify-between items-start">
+  <!-- clear all -->
+  <button
+    class="border rounded p-2 bg-red-500 text-white"
+    onclick="deleteTodo()"
+    type="button"
+  >
+    Clear All Todos
+  </button>
+
+  <!-- filter wrapper -->
+  <div class="flex flex-col items-end gap-2">
+    <!-- Filter toggle button -->
+    <button
+      class="border rounded p-2 bg-blue-500 text-white"
+      onclick="toggleFilterMenu()"
+      type="button"
+    >
+      Filter
+    </button>
+
+    <!-- filter options (hidden by default) -->
+    <div
+      id="filter-menu"
+      class="hidden flex gap-2 transition-all duration-200"
+    >
+      <button
+        class="border px-3 py-1 rounded bg-gray-100"
+        onclick="filterStatus('all')"
+      >
+        All
+      </button>
+
+      <button
+        class="border px-3 py-1 rounded bg-gray-100"
+        onclick="filterStatus('active')"
+      >
+        Active
+      </button>
+
+      <button
+        class="border px-3 py-1 rounded bg-gray-100"
+        onclick="filterStatus('completed')"
+      >
+        Completed
+      </button>
+    </div>
+  </div>
+</section>
+
+
+      <!-- todo list section -->
+        <header>
+          <h1 class="text-2xl font-semibold text-center text">Todo List</h1>
+        </header>
+        <ul class="pt-2 text-center" id="todo-list">
+          <!-- Todo item will be dynamically added here -->
+          <li>No todos available</li>
+        </ul>
+        
+      </section>
+    </main>
 
     <!-- Footer Section -->
     <footer></footer>
-
+    <p class="text-center pt-4">
+      &copy; 2026 Todo-List Adhan. All rights reserved.
+    </p>
+    
     <!-- Javascript File -->
     <script src="js/script.js"></script>
   </body>
